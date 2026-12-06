@@ -21,22 +21,44 @@ export type CaseType =
   | 'Consumer / RERA'
   | 'Advisory / Transactional';
 
+export type PaymentMode = 'UPI' | 'Bank Transfer (NEFT/RTGS/IMPS)' | 'Cheque' | 'Cash' | 'Demand Draft';
+
 export interface PaymentRecord {
   id: string;
   date: string;
   amount: number;
-  mode: 'UPI' | 'Bank Transfer (NEFT/RTGS/IMPS)' | 'Cheque' | 'Cash' | 'Demand Draft';
+  mode: PaymentMode;
   reference?: string;
   milestone?: string;
   receiptNo: string;
 }
 
+/** Who an out-of-pocket amount was paid to. */
+export type PayeeRole =
+  | 'Proxy Counsel'
+  | 'On-ground Counsel'
+  | 'Clerk / Munshi'
+  | 'Court / Filing Fee'
+  | 'Travel'
+  | 'Other';
+
+/**
+ * Out-of-pocket payout made for a matter — e.g. fee given to a proxy / on-ground
+ * counsel, clerkage, filing costs, travel. These amounts are DEDUCTED from the
+ * fee received from the client; whatever remains is the advocate's own earning.
+ */
 export interface ExpenseRecord {
   id: string;
   date: string;
   description: string;
   amount: number;
-  reimbursable: boolean;
+  paidTo?: string; // e.g. "Adv. Rohit Meena"
+  payeeRole?: PayeeRole;
+  payeePhone?: string;
+  mode?: PaymentMode;
+  status?: 'Paid' | 'To Pay'; // 'To Pay' = promised but not yet handed over
+  /** @deprecated legacy flag from v1 (client-reimbursable). Ignored now. */
+  reimbursable?: boolean;
 }
 
 export interface HearingNote {
@@ -65,6 +87,8 @@ export interface ClientMatter {
   stage: CaseStage;
   nextHearingDate?: string;
   quotedFee: number; // Total professional fee quoted (INR)
+  proxyName?: string; // Usual proxy / on-ground counsel for this matter
+  proxyPhone?: string;
   clerkageAndMiscQuoted?: number; // Clerkage / filing / misc quoted
   payments: PaymentRecord[];
   expenses: ExpenseRecord[];

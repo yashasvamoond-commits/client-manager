@@ -1,14 +1,145 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-900: #1e1b4b;
+}
+
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: #f4f5f9;
+  }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-    background-color: #f1f5f9;
+    background-color: #f4f5f9;
     color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  /* 16px inputs stop iPhone Safari from zooming in when a field is tapped */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 46px;
   }
 }
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes nd-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes nd-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.nd-sheet { animation: nd-sheet-up 0.24s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.nd-fade { animation: nd-fade 0.18s ease-out; }
+
+/* ---------------- In-app document viewer (receipts, statements, drafts) ---------------- */
+#nd-print-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #e2e8f0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body.nd-printing { overflow: hidden; }
+.nd-print-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: rgba(15, 23, 42, 0.96);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.nd-print-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nd-print-bar button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.nd-btn-primary { background: #4f46e5; color: #fff; }
+.nd-btn-ghost { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.nd-print-page {
+  max-width: 210mm;
+  margin: 16px auto 40px;
+  background: #fff;
+  padding: 28px 24px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0f172a;
+  line-height: 1.6;
+  font-size: 11.5pt;
+}
+.nd-print-page h1,
+.nd-print-page h2,
+.nd-print-page h3 { font-weight: bold; margin: 0.8em 0 0.4em; color: #0f172a; }
+.nd-print-page h1 { font-size: 1.5em; }
+.nd-print-page h2 { font-size: 1.25em; }
+.nd-print-page h3 { font-size: 1.08em; }
+.nd-print-page p { margin: 0.5em 0; }
+.nd-print-page ol, .nd-print-page ul { padding-left: 1.4em; margin: 0.5em 0; }
+.nd-print-page ol { list-style: decimal; }
+.nd-print-page ul { list-style: disc; }
+.nd-print-page table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+.nd-print-page th,
+.nd-print-page td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+.nd-print-page th { background: #f1f5f9; font-weight: bold; }
+.nd-print-page .header-box { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px; }
+.nd-print-page .sig-grid { display: flex; justify-content: space-between; margin-top: 48px; gap: 32px; }
+.nd-print-page .sig-box { width: 45%; border-top: 1px solid #334155; padding-top: 8px; }
+.nd-print-page .num { text-align: right; white-space: nowrap; }
+
+@page { size: A4; margin: 16mm; }
+@media print {
+  body.nd-printing { overflow: visible !important; background: #fff !important; }
+  body.nd-printing #root { display: none !important; }
+  body.nd-printing #nd-print-overlay { position: static; overflow: visible; background: #fff; }
+  .nd-print-bar { display: none !important; }
+  .nd-print-page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
 }

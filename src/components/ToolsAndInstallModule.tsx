@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { AdvocateProfile, ClientMatter, SavedDocument } from '../types';
-import { formatINR } from '../utils';
+import { LAST_BACKUP_KEY, formatINR, normalizeClients } from '../utils';
 
 interface ToolsAndInstallModuleProps {
   profile: AdvocateProfile;
@@ -24,6 +24,7 @@ interface ToolsAndInstallModuleProps {
   setSavedDocs: React.Dispatch<React.SetStateAction<SavedDocument[]>>;
   deferredInstallPrompt: any;
   onTriggerInstall: () => void;
+  initialTool?: 'limitation' | 'interest' | 'court_fee' | 'chamber_profile' | 'mobile_install';
 }
 
 const LIMITATION_SCHEDULES = [
@@ -49,11 +50,12 @@ export const ToolsAndInstallModule: React.FC<ToolsAndInstallModuleProps> = ({
   savedDocs,
   setSavedDocs,
   deferredInstallPrompt,
-  onTriggerInstall
+  onTriggerInstall,
+  initialTool
 }) => {
   const [activeTool, setActiveTool] = useState<
     'limitation' | 'interest' | 'court_fee' | 'chamber_profile' | 'mobile_install'
-  >('limitation');
+  >(initialTool || 'limitation');
 
   // 1. Limitation Calculator State
   const [limIdx, setLimIdx] = useState(0);
@@ -119,8 +121,11 @@ export const ToolsAndInstallModule: React.FC<ToolsAndInstallModuleProps> = ({
     const a = document.createElement('a');
     a.href = url;
     a.download = `NyayaDesk_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString());
   };
 
   const handleImportBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -131,7 +136,7 @@ export const ToolsAndInstallModule: React.FC<ToolsAndInstallModuleProps> = ({
       try {
         const parsed = JSON.parse(String(reader.result));
         if (parsed.profile) setProfile(parsed.profile);
-        if (Array.isArray(parsed.clients)) setClients(parsed.clients);
+        if (Array.isArray(parsed.clients)) setClients(normalizeClients(parsed.clients));
         if (Array.isArray(parsed.savedDocs)) setSavedDocs(parsed.savedDocs);
         alert('Chamber backup restored successfully!');
       } catch {

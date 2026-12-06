@@ -2,6 +2,25 @@
 
 **NyayaDesk** is an offline-first mobile and desktop Client Manager built specifically for Indian Advocates and Law Chambers.
 
+## What's new in v1.1 — Simpler UI & Proxy / Out-of-Pocket Profit Tracking
+
+- **Out-of-pocket now = payouts deducted from your fee.** Money you hand to a **proxy counsel, on-ground counsel, clerk/munshi, filing or travel** is recorded per matter and **subtracted from the fee agreed**. The rest is shown as **Your profit**:
+  `Fee agreed − Proxy / out-of-pocket = Your profit`
+  - Mark a payout as **"To pay later"** when promised but not yet given → tracked under *Proxy to pay*.
+  - **In hand today** = fees received − payouts actually paid.
+  - Older records saved by v1.0 are upgraded automatically (nothing is lost).
+- **New iPhone-style layout:** bottom tabs (**Home · Clients · Diary · Money · More**) and a floating **+** button for one-tap adding of *client, fee received, paid proxy, hearing/next date*.
+- **Fast entry sheets:** big ₹ keypad input, quick-amount chips, autocomplete of previous proxies, *+7 / +14 / +30 days* next-date chips. Only the client's name is needed to add a client.
+- **Home dashboard:** earnings for this month / last month / FY / all time, hearings this week, fees to collect, proxy dues, backup reminder.
+- **Diary:** today / tomorrow / this week, **"needs update"** list for past dates, share the day's cause list, WhatsApp brief to your proxy.
+- **Money:** 6-month earnings chart, per-proxy ledger (paid & pending), profit per matter, **CSV export** for Excel/Numbers.
+- **Documents:** Fee receipt, client **Statement of Fee Account** (no proxy details) and internal **Matter Profit Sheet** — shown in an in-app viewer with *Print / Save PDF* that works on iPhone (no pop-ups).
+- Delete / edit entries, mark payouts paid, sequential receipt numbers, WhatsApp updates to client after a hearing.
+
+### One-tap link for iPhone
+Open in **Safari**: `https://raw.githack.com/yashasvamoond-commits/client-manager/arena/d78b3f56-client-manager/NyayaDesk-Standalone.html`
+then **Share → Add to Home Screen**. Your data stays on the phone — use **More → Backup** regularly.
+
 ## Key Modules Built for Advocates
 
 1. **Client & Fee Ledger Manager (`Clients & Fees`)**

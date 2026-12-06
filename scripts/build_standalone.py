@@ -43,7 +43,7 @@ standalone_html = f"""<!DOCTYPE html>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="NyayaDesk" />
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/yashasvamoond-commits/client-manager/arena/df2a2b26-client-manager/public/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/yashasvamoond-commits/client-manager/arena/d78b3f56-client-manager/public/apple-touch-icon.png" />
     <title>NyayaDesk — Advocate Client Manager &amp; Indian Law Suite</title>
     <style>{css_safe}</style>
   </head>
